@@ -82,7 +82,16 @@ export async function GET(req: Request) {
         userId: decoded.userId,
         deletedAt: showDeleted ? { not: null } : null
       },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { createdAt: 'desc' },
+      select: {
+        id: true,
+        itemName: true,
+        itemCost: true,
+        hoursRequired: true,
+        daysRequired: true,
+        deletedAt: true,
+        createdAt: true,
+      }
     });
     return NextResponse.json(goals);
   } catch (error: any) {

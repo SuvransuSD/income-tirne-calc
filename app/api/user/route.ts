@@ -59,10 +59,27 @@ export async function GET(req: Request) {
 
     const user = await prisma.user.findUnique({
       where: { id: decoded.userId },
-      include: {
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        incomeAmount: true,
+        incomeType: true,
+        workHoursPerDay: true,
+        savingReason: true,
+        createdAt: true,
+        updatedAt: true,
         goals: {
           where: { deletedAt: null },
-          orderBy: { createdAt: 'desc' }
+          orderBy: { createdAt: 'desc' },
+          select: {
+            id: true,
+            itemName: true,
+            itemCost: true,
+            hoursRequired: true,
+            daysRequired: true,
+            createdAt: true,
+          }
         }
       }
     });

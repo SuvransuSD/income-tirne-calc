@@ -12,9 +12,24 @@ export async function GET(req: Request) {
             return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
         }
 
+        const { searchParams } = new URL(req.url);
+        const limit = parseInt(searchParams.get("limit") || "50");
+        const offset = parseInt(searchParams.get("offset") || "0");
+
         const transactions = await prisma.transaction.findMany({
             where: { userId: decoded.userId },
-            orderBy: { date: 'desc' }
+            orderBy: { date: 'desc' },
+            take: limit,
+            skip: offset,
+            select: {
+                id: true,
+                amount: true,
+                type: true,
+                category: true,
+                description: true,
+                date: true,
+                createdAt: true,
+            }
         });
 
         return NextResponse.json(transactions);
